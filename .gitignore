@@ -1,0 +1,13 @@
+/node_modules/
+/.next/
+/out/
+/content/drafts/
+/public/r2-dev-images/
+/.env*
+!/.env.example
+/next-env.d.ts
+/*.tsbuildinfo
+.DS_Store
+._.DS_Store
+**/.DS_Store
+**/._.DS_Store
