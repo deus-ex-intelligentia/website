@@ -243,6 +243,49 @@ button { font: inherit; }
 .topic-filters button { cursor: pointer; padding: .55rem .85rem; border: 1px solid var(--rule); background: transparent; color: var(--ink); font-size: .85rem; font-weight: 650; }
 .topic-filters button:hover { border-color: var(--accent); }
 .topic-filters button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.meeting-view-switch {
+  display: inline-flex;
+  margin: 0 0 0 auto;
+  padding: .15rem;
+  border: 1px solid var(--rule);
+  border-radius: .4rem;
+  background: var(--paper-raised);
+}
+.meeting-view-switch span {
+  display: block;
+  padding: .25rem .9rem;
+  border-radius: .25rem;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: .8rem;
+  line-height: 1.4;
+}
+.meeting-view-switch label:hover span { color: var(--ink); }
+.meeting-view-switch input:checked + span {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+}
+.meeting-view-switch input:focus-visible + span { outline: 2px solid var(--accent); }
+.meeting-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.meeting-card {
+  display: grid;
+  align-content: start;
+  gap: .6rem;
+  height: 100%;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  text-decoration: none;
+}
+.meeting-card:hover { background: var(--paper-raised); }
+.meeting-thumbnail { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 
 .article-page, .author-page { max-width: 51rem; }
 .article-header { margin-top: 2.2rem; padding-bottom: 1.55rem; border-bottom: 1px solid var(--rule); }
@@ -252,6 +295,7 @@ button { font: inherit; }
 .article-authors li { min-width: 0; }
 .article-author { display: flex; align-items: center; gap: .45rem; overflow-wrap: anywhere; }
 .article-authors a { color: var(--accent); text-decoration: none; }
+.meeting-participants { display: flex; flex: 0 0 100%; flex-wrap: wrap; align-items: center; gap: .25rem .65rem; }
 .article-authors a .article-author-name { text-decoration: underline; text-underline-offset: .2em; }
 .article-author .author-avatar-placeholder { font-size: .85rem; }
 
@@ -326,12 +370,12 @@ button { font: inherit; }
 
 @media (max-width: 760px) {
   .container { width: calc(100% - 2.5rem); }
-  .author-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .author-grid, .meeting-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 450px) {
   .container { width: calc(100% - 2rem); }
-  .author-grid { grid-template-columns: 1fr; }
+  .author-grid, .meeting-grid { grid-template-columns: 1fr; }
   .essay-row { grid-template-columns: minmax(0, 1fr) auto; gap: .45rem .6rem; }
   .essay-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .75rem; }
   .essay-summary h3 { font-size: 1.85rem; }

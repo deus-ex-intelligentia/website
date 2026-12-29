@@ -9,7 +9,8 @@ An organization website and Markdown journal built with the Next.js App Router.
 | `/essay/<slug>/` | Individual essay |
 | `/authors/` | Author directory |
 | `/author/<id>/` | Author profile and essays |
-| `/meetings/` | Meetings page under construction |
+| `/meetings/` | Past meetings, newest first |
+| `/meetings/<slug>/` | Meeting notes and photos |
 
 ## Run locally
 
@@ -125,3 +126,28 @@ List `author-id` under `authors` in each essay’s front matter. Coauthors can e
 Each string in `bio` becomes one bullet above **Essays** on the author’s profile. The Bio section is optional and appears when the list has at least one entry.
 
 Edit the introduction, mission statement, Fit bullets, and rules in `src/lib/organization.ts`. Each quoted entry in `fit` renders as one bullet, in the order listed.
+
+## Add a past meeting
+
+Upload one UTF-8 Markdown file per meeting directly under `meetings/` in R2. The filename sets the URL. For example, `meetings/2026-12-25.md` appears at `/meetings/2026-12-25/`.
+
+```md
+---
+title: December discussion
+date: 2026-12-25
+excerpt: Notes from our December research discussion.
+participants:
+  - yjkang
+  - jmeun
+---
+
+## Discussion
+
+Write the meeting notes here.
+
+![Attendees at the meeting](/assets/images/meetings/2026-12-25/group.jpg "December discussion"){width=400}
+```
+
+Photos are optional. Upload them to their matching keys under `assets/images/meetings/` and include them in the Markdown where they belong. Existing JSON files still work. If a Markdown and JSON file share a filename stem, the Markdown file takes precedence and the URL stays the same. The site lists meetings dated today or earlier in Seoul time. Restart the dev server to preview newly uploaded content and redeploy to publish it.
+
+`participants` is optional. Use the author IDs (the keys in `metadata/authors.json`) in the order you want them displayed. In a legacy meeting JSON file, use an array such as `"participants": ["yjkang", "jmeun"]`.

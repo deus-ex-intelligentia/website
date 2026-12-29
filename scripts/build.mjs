@@ -33,7 +33,7 @@ function readR2Config() {
   const [endpoint, bucket, accessKeyId, secretAccessKey] = values;
   const imagesPrefix = readPrefix('R2_IMAGES_PREFIX', 'assets/images/essays/');
   const authorImagesPrefix = 'assets/images/authors/';
-  const imagePrefixes = [imagesPrefix, authorImagesPrefix].filter(
+  const imagePrefixes = [imagesPrefix, authorImagesPrefix, 'assets/images/meetings/'].filter(
     (prefix, index, prefixes) => !prefixes.some(
       (other, otherIndex) => otherIndex !== index && prefix.startsWith(other) &&
         (prefix !== other || otherIndex < index),
@@ -117,6 +117,7 @@ async function build() {
 
   const snapshot = await mkdtemp(join(tmpdir(), 'dei-r2-build-'));
   const essaysDirectory = join(snapshot, 'essays');
+  const meetingsDirectory = join(snapshot, 'meetings');
   const authorsFile = join(snapshot, 'authors.json');
   let imagesDirectory = join(snapshot, 'images');
   let devImagesDirectory;
@@ -134,6 +135,9 @@ async function build() {
       (_key, filename) => !filename.includes('/') && filename.endsWith('.md')
         ? filename.replace(/^essays_/, '')
         : undefined);
+    await mkdir(meetingsDirectory);
+    const meetings = await downloadPrefix(client, config.bucket, 'meetings/', meetingsDirectory,
+      (_key, filename) => !filename.includes('/') && /\.(md|json)$/.test(filename) ? filename : undefined);
     if (mode === 'dev') {
       const devImagesRoot = join(projectDirectory, 'public', 'r2-dev-images');
       await mkdir(devImagesRoot, { recursive: true });
@@ -148,11 +152,12 @@ async function build() {
       images += await downloadPrefix(client, config.bucket, prefix, imagesDirectory,
         (key) => imageExtensions.has(extname(key).toLowerCase()) ? key : undefined);
     }
-    console.log(`Staged author profiles, ${essays} Markdown files, and ${images} images from R2.`);
+    console.log(`Staged author profiles, ${essays} essays, ${meetings} meetings, and ${images} images from R2.`);
 
     const contentEnv = {
       DEI_R2_AUTHORS_FILE: authorsFile,
       DEI_R2_ESSAYS_DIRECTORY: essaysDirectory,
+      DEI_R2_MEETINGS_DIRECTORY: meetingsDirectory,
       DEI_R2_IMAGES_DIRECTORY: imagesDirectory,
     };
     if (devImagesDirectory) {
