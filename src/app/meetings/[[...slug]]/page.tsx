@@ -38,7 +38,7 @@ export default async function Meetings({ params }: Props) {
         <Link href="/meetings/" className="text-link">← All meetings</Link>
         <article>
           <header className="article-header">
-            <h1>{meeting.title}</h1>
+            <h1>{meeting.title}{meeting.isDraft && <> <span className="essay-draft-label">Draft</span></>}</h1>
             <p className="article-excerpt">{meeting.excerpt}</p>
             <div className="article-meta">
               <EssayDate date={meeting.date} />

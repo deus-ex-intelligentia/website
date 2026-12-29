@@ -1,5 +1,5 @@
 import 'server-only';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { cache } from 'react';
 import { fromMarkdown } from 'mdast-util-from-markdown';
@@ -8,6 +8,8 @@ import { EXIT, visit } from 'unist-util-visit';
 import { getAuthorById, type AuthorProfile } from './authors';
 import { parse } from 'yaml';
 
+const draftsDirectory = join(process.cwd(), 'content', 'drafts_meeting');
+
 type MeetingImage = { src: string; alt: string; caption?: string };
 type Meeting = {
   slug: string;
@@ -15,10 +17,11 @@ type Meeting = {
   date: string;
   excerpt: string;
   body: string;
+  isDraft: boolean;
   images: MeetingImage[];
   participants: Pick<AuthorProfile, 'id' | 'name' | 'picture'>[];
 };
-export type MeetingSummary = Pick<Meeting, 'slug' | 'title' | 'date' | 'excerpt'> & {
+export type MeetingSummary = Pick<Meeting, 'slug' | 'title' | 'date' | 'excerpt' | 'isDraft'> & {
   thumbnail?: Pick<MeetingImage, 'src' | 'alt'>;
 };
 
@@ -79,7 +82,7 @@ function readMeeting(directory: string, filename: string): Meeting {
     return { id: author.id, name: author.name, picture: author.picture };
   });
 
-  return { slug, title: text('title'), date, excerpt: text('excerpt'), body, images, participants };
+  return { slug, title: text('title'), date, excerpt: text('excerpt'), body, images, participants, isDraft: directory === draftsDirectory };
 }
 
 export const getMeetings = cache(() => {
@@ -89,15 +92,25 @@ export const getMeetings = cache(() => {
   const filenames = new Set(readdirSync(directory, { withFileTypes: true })
     .filter((entry) => entry.isFile() && /\.(md|json)$/.test(entry.name))
     .map((entry) => entry.name));
-  return Array.from(filenames)
-    .filter((filename) => filename.endsWith('.md') || !filenames.has(filename.replace(/\.json$/, '.md')))
-    .map((filename) => readMeeting(directory, filename))
-    .filter(({ date }) => date <= today)
-    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+  const sources = new Map<string, { directory: string; filename: string }>();
+  for (const filename of filenames) {
+    if (filename.endsWith('.json') && filenames.has(filename.replace(/\.json$/, '.md'))) continue;
+    sources.set(filename.slice(0, -extname(filename).length), { directory, filename });
+  }
+  if (process.env.NODE_ENV === 'development' && existsSync(draftsDirectory)) {
+    for (const entry of readdirSync(draftsDirectory, { withFileTypes: true })) {
+      if (!entry.isFile() || !entry.name.endsWith('.md')) continue;
+      sources.set(entry.name.slice(0, -3), { directory: draftsDirectory, filename: entry.name });
+    }
+  }
+  return [...sources.values()].flatMap((source) => {
+    const meeting = readMeeting(source.directory, source.filename);
+    return meeting.isDraft || meeting.date <= today ? [meeting] : [];
+  }).sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 });
 
 export function getMeetingSummaries(): MeetingSummary[] {
-  return getMeetings().map(({ slug, title, date, excerpt, body, images }) => {
+  return getMeetings().map(({ slug, title, date, excerpt, body, images, isDraft }) => {
     const tree = fromMarkdown(body);
     const definitions = new Map<string, string>();
     visit(tree, 'definition', ({ identifier, url }) => {
@@ -115,6 +128,6 @@ export function getMeetingSummaries(): MeetingSummary[] {
     });
     const firstImage = images[0];
     if (!thumbnail && firstImage) thumbnail = { src: firstImage.src, alt: firstImage.alt };
-    return { slug, title, date, excerpt, thumbnail };
+    return { slug, title, date, excerpt, thumbnail, isDraft };
   });
 }

@@ -7,7 +7,7 @@ import { getAuthorById, type AuthorProfile } from './authors';
 
 const frontMatterPattern = /^\uFEFF?---[ \t]*\r?\n([\s\S]*?)^---[ \t]*(?:\r?\n|$)/m;
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const draftsDirectory = join(process.cwd(), 'content', 'drafts');
+const draftsDirectory = join(process.cwd(), 'content', 'drafts_essay');
 
 type Essay = {
   slug: string;

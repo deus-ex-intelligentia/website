@@ -6,7 +6,7 @@ import { EssayDate } from '@/components/essay-list';
 import type { MeetingSummary } from '@/lib/meetings';
 
 export function MeetingList({ meetings }: { meetings: MeetingSummary[] }) {
-  const [grid, setGrid] = useState(false);
+  const [grid, setGrid] = useState(true);
 
   return (
     <>
@@ -25,14 +25,17 @@ export function MeetingList({ meetings }: { meetings: MeetingSummary[] }) {
       </header>
       {meetings.length === 0 ? <p className="empty-state">No past meetings have been posted yet.</p> : (
         <ul className={grid ? 'meeting-grid' : 'essay-list'}>
-          {meetings.map(({ slug, title, date, excerpt, thumbnail }) => (
+          {meetings.map(({ slug, title, date, excerpt, thumbnail, isDraft }) => (
             <li key={slug}>
               <Link href={`/meetings/${slug}/`} className={grid ? 'meeting-card' : 'essay-row'}>
                 {grid && thumbnail && (
                   <img className="meeting-thumbnail" src={thumbnail.src} alt={thumbnail.alt} loading="lazy" />
                 )}
                 <div className="essay-meta"><EssayDate date={date} /></div>
-                <div className="essay-summary"><h3>{title}</h3><p>{excerpt}</p></div>
+                <div className="essay-summary">
+                  <h3>{title}{isDraft && <> <span className="essay-draft-label">Draft</span></>}</h3>
+                  <p>{excerpt}</p>
+                </div>
                 {!grid && <span className="essay-arrow" aria-hidden="true">↗</span>}
               </Link>
             </li>

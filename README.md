@@ -68,9 +68,9 @@ The `authors` list is optional. The journal sorts newest first and derives its f
 
 ### Preview a local draft
 
-While `npm run dev` is running, create `content/drafts/` if needed and put a draft such as `content/drafts/my-draft.md` there with the same front matter shown above. Open `/essay/my-draft/` and refresh after editing. Local drafts appear in the development essay list and take precedence when the same filename exists in R2.
+While `npm run dev` is running, create `content/drafts_essay/` if needed and put a draft such as `content/drafts_essay/my-draft.md` there with the same front matter shown above. Open `/essay/my-draft/` and refresh after editing. Local drafts appear in the development essay list and take precedence when the same filename exists in R2.
 
-The drafts folder is Git-ignored and production builds read essays exclusively from R2. When a draft is ready, upload it to `essays/` in R2, move your local copy out of `content/drafts/`, and rebuild to publish.
+The drafts folder is Git-ignored and production builds read essays exclusively from R2. When a draft is ready, upload it to `essays/` in R2, move your local copy out of `content/drafts_essay/`, and rebuild to publish.
 
 ### Images, captions, and galleries
 
@@ -151,3 +151,7 @@ Write the meeting notes here.
 Photos are optional. Upload them to their matching keys under `assets/images/meetings/` and include them in the Markdown where they belong. Existing JSON files still work. If a Markdown and JSON file share a filename stem, the Markdown file takes precedence and the URL stays the same. The site lists meetings dated today or earlier in Seoul time. Restart the dev server to preview newly uploaded content and redeploy to publish it.
 
 `participants` is optional. Use the author IDs (the keys in `metadata/authors.json`) in the order you want them displayed. In a legacy meeting JSON file, use an array such as `"participants": ["yjkang", "jmeun"]`.
+
+### Preview a meeting draft
+
+Place a Markdown file such as `content/drafts_meeting/2026-12-25.md` in the project while `npm run dev` is running. Open `/meetings/2026-12-25/` and refresh after editing. A local draft takes precedence over an R2 meeting with the same URL, and future-dated drafts can be previewed. The folder is Git-ignored and excluded from production builds.

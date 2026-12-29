@@ -2,6 +2,8 @@
 /.next/
 /out/
 /content/drafts/
+/content/drafts_essay/
+/content/drafts_meeting/
 /public/r2-dev-images/
 /.env*
 !/.env.example
