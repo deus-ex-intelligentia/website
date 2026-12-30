@@ -155,3 +155,12 @@ Photos are optional. Upload them to their matching keys under `assets/images/mee
 ### Preview a meeting draft
 
 Place a Markdown file such as `content/drafts_meeting/2026-12-25.md` in the project while `npm run dev` is running. Open `/meetings/2026-12-25/` and refresh after editing. A local draft takes precedence over an R2 meeting with the same URL, and future-dated drafts can be previewed. The folder is Git-ignored and excluded from production builds.
+
+To add an **Agenda** callout, start a blockquote with `[!AGENDA]` on its own line:
+
+```md
+> [!AGENDA]
+>
+> - Review the previous meeting notes.
+> - Discuss next steps.
+```

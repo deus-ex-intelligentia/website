@@ -296,6 +296,11 @@ button { font: inherit; }
 .article-author { display: flex; align-items: center; gap: .45rem; overflow-wrap: anywhere; }
 .article-authors a { color: var(--accent); text-decoration: none; }
 .meeting-participants { display: flex; flex: 0 0 100%; flex-wrap: wrap; align-items: center; gap: .25rem .65rem; }
+.meeting-contents { max-width: 75ch; margin-block-start: 1.25rem; padding: .85rem 1rem; border: 1px solid var(--rule); font-size: 1.08rem; }
+.meeting-contents h2 { font-size: 1rem; font-weight: 650; }
+.meeting-contents ul { display: grid; gap: .55rem; margin: .55rem 0 0; padding: 0; list-style: none; font-size: 1rem; }
+.meeting-contents ul ul { padding-inline-start: 1.35rem; }
+.meeting-contents a { color: var(--accent); overflow-wrap: anywhere; text-underline-offset: .2em; }
 .article-authors a .article-author-name { text-decoration: underline; text-underline-offset: .2em; }
 .article-author .author-avatar-placeholder { font-size: .85rem; }
 
@@ -330,6 +335,8 @@ button { font: inherit; }
 .markdown li + li { margin-top: .35em; }
 .markdown a { color: var(--accent); text-underline-offset: .2em; }
 .markdown blockquote { margin-inline: 0; padding: .15rem 0 .15rem 1rem; border-left: 2px solid var(--accent); color: var(--muted); }
+.meeting-agenda { padding: .75rem 1rem; border-inline-start: 2px solid var(--accent); background: var(--paper-raised); }
+.meeting-agenda > .meeting-agenda-title { margin-block: 0 .35rem; color: var(--ink); font-weight: 700; }
 .markdown img { max-width: 100%; height: auto; }
 .article-images {
   display: grid;

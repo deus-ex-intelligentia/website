@@ -9,6 +9,8 @@ import { getMeetings, getMeetingSummaries } from '@/lib/meetings';
 import { MarkdownParagraph } from '@/app/essay/_components/markdown-paragraph';
 import { remarkImageWidth } from '@/app/essay/_components/remark-image-width';
 import { MeetingList } from './meeting-list';
+import { getMeetingContents, MeetingContents } from './meeting-contents';
+import { remarkAgenda } from './remark-agenda';
 
 type Props = { params: Promise<{ slug?: string[] }> };
 
@@ -33,6 +35,7 @@ export default async function Meetings({ params }: Props) {
   const { slug } = await params;
   if (slug?.length) {
     const meeting = requireMeeting(slug);
+    const { entries, remarkMeetingAnchors } = getMeetingContents(meeting.body);
     return (
       <main id="main-content" className="container article-page">
         <Link href="/meetings/" className="text-link">← All meetings</Link>
@@ -58,8 +61,9 @@ export default async function Meetings({ params }: Props) {
               )}
             </div>
           </header>
+          <MeetingContents entries={entries} />
           <div className="markdown">
-            <Markdown remarkPlugins={[remarkGfm, remarkImageWidth]} components={{ p: MarkdownParagraph }} skipHtml>
+            <Markdown remarkPlugins={[remarkGfm, remarkImageWidth, remarkMeetingAnchors, remarkAgenda]} components={{ p: MarkdownParagraph }} skipHtml>
               {meeting.body}
             </Markdown>
             {meeting.images.length > 0 && (
