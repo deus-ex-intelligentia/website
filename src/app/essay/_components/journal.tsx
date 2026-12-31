@@ -11,6 +11,7 @@ export function Journal() {
   return (
     <main id="main-content" className="container journal-page">
       <header className="page-intro">
+        <Link href="/" className="text-link index-home-link"><span aria-hidden="true">←</span> Home</Link>
         <div className="index-heading">
           <h1 className="index-title">Articles</h1>
           <Link href="/authors/" className="text-link">Authors</Link>

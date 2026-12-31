@@ -10,18 +10,21 @@ export function MeetingList({ meetings }: { meetings: MeetingSummary[] }) {
 
   return (
     <>
-      <header className="page-intro index-heading">
-        <h1 className="index-title">Past meetings</h1>
-        <fieldset className="meeting-view-switch" aria-label="Meeting view">
-          <label>
-            <input className="visually-hidden" type="radio" name="meeting-view" value="list" checked={!grid} onChange={() => setGrid(false)} />
-            <span>List</span>
-          </label>
-          <label>
-            <input className="visually-hidden" type="radio" name="meeting-view" value="grid" checked={grid} onChange={() => setGrid(true)} />
-            <span>Grid</span>
-          </label>
-        </fieldset>
+      <header className="page-intro">
+        <Link href="/" className="text-link index-home-link"><span aria-hidden="true">←</span> Home</Link>
+        <div className="index-heading">
+          <h1 className="index-title">Past meetings</h1>
+          <fieldset className="meeting-view-switch" aria-label="Meeting view">
+            <label>
+              <input className="visually-hidden" type="radio" name="meeting-view" value="list" checked={!grid} onChange={() => setGrid(false)} />
+              <span>List</span>
+            </label>
+            <label>
+              <input className="visually-hidden" type="radio" name="meeting-view" value="grid" checked={grid} onChange={() => setGrid(true)} />
+              <span>Grid</span>
+            </label>
+          </fieldset>
+        </div>
       </header>
       {meetings.length === 0 ? <p className="empty-state">No past meetings have been posted yet.</p> : (
         <ul className={grid ? 'meeting-grid' : 'essay-list'}>

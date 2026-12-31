@@ -237,6 +237,7 @@ button { font: inherit; }
 
 .page-intro .index-title { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.05; }
 .index-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.index-home-link { display: inline-block; margin-bottom: 1rem; }
 
 .page-intro p, .article-excerpt { color: var(--muted); margin-top: 1rem; font-size: clamp(1.05rem, 1.8vw, 1.25rem); }
 .topic-filters { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.3rem; }
