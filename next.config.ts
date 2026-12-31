@@ -13,7 +13,7 @@ export default function nextConfig(phase: string): NextConfig {
       async rewrites() {
         const prefixes = JSON.parse(imagePrefixes) as string[];
         return prefixes.map((prefix) => {
-          const path = `${prefix}:file*`;
+          const path = prefix.endsWith('/') ? `${prefix}:file*` : prefix;
           return { source: `/${path}`, destination: `/r2-dev-images/${imageDirectory}/${path}` };
         });
       },

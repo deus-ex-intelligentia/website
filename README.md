@@ -47,6 +47,10 @@ The build copies PNG, JPEG, GIF, WebP, AVIF, APNG, BMP, and ICO images under the
 
 Keep Public Development URL disabled. Restart `npm run dev` to pick up Markdown, author profile, and image changes in R2. Run `npm run build` and deploy `out/` to publish the changes. To preview the exported site locally, run `python3 -m http.server 8080 --directory out` after building and visit [localhost:8080](http://localhost:8080).
 
+### Link preview images
+
+Upload the default preview image to `assets/images/defualt_og.png` in R2. For an individual essay or meeting, add `ogImage: /assets/images/meetings/2026-12-25/group.jpg` to the Markdown front matter, using an image under one of the configured image prefixes. An absolute HTTPS image URL also works. Set `SITE_URL` to your public origin (for example, `https://example.com`) if you want to use it instead of Vercel’s production URL for preview images.
+
 ## Add or edit an essay
 
 Upload a `.md` file directly under the essays prefix in R2. The lowercase, hyphen-separated filename is the URL slug. For example, `essays/a-new-question.md` becomes `/essay/a-new-question/` after the next build.

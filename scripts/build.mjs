@@ -33,7 +33,7 @@ function readR2Config() {
   const [endpoint, bucket, accessKeyId, secretAccessKey] = values;
   const imagesPrefix = readPrefix('R2_IMAGES_PREFIX', 'assets/images/essays/');
   const authorImagesPrefix = 'assets/images/authors/';
-  const imagePrefixes = [imagesPrefix, authorImagesPrefix, 'assets/images/meetings/'].filter(
+  const imagePrefixes = [imagesPrefix, authorImagesPrefix, 'assets/images/meetings/', 'assets/images/defualt_og.png'].filter(
     (prefix, index, prefixes) => !prefixes.some(
       (other, otherIndex) => otherIndex !== index && prefix.startsWith(other) &&
         (prefix !== other || otherIndex < index),
@@ -150,7 +150,7 @@ async function build() {
     let images = 0;
     for (const prefix of config.imagePrefixes) {
       images += await downloadPrefix(client, config.bucket, prefix, imagesDirectory,
-        (key) => imageExtensions.has(extname(key).toLowerCase()) ? key : undefined);
+        (key) => (prefix.endsWith('/') || key === prefix) && imageExtensions.has(extname(key).toLowerCase()) ? key : undefined);
     }
     console.log(`Staged author profiles, ${essays} essays, ${meetings} meetings, and ${images} images from R2.`);
 

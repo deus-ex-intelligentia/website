@@ -7,6 +7,7 @@ import { defaultUrlTransform } from 'react-markdown';
 import { EXIT, visit } from 'unist-util-visit';
 import { getAuthorById, type AuthorProfile } from './authors';
 import { parse } from 'yaml';
+import { readSocialImage } from './social-image';
 
 const draftsDirectory = join(process.cwd(), 'content', 'drafts_meeting');
 
@@ -17,6 +18,7 @@ type Meeting = {
   date: string;
   excerpt: string;
   body: string;
+  ogImage?: string;
   isDraft: boolean;
   images: MeetingImage[];
   participants: Pick<AuthorProfile, 'id' | 'name' | 'picture'>[];
@@ -82,7 +84,11 @@ function readMeeting(directory: string, filename: string): Meeting {
     return { id: author.id, name: author.name, picture: author.picture };
   });
 
-  return { slug, title: text('title'), date, excerpt: text('excerpt'), body, images, participants, isDraft: directory === draftsDirectory };
+  return {
+    slug, title: text('title'), date, excerpt: text('excerpt'), body, images, participants,
+    ogImage: readSocialImage(data.ogImage),
+    isDraft: directory === draftsDirectory,
+  };
 }
 
 export const getMeetings = cache(() => {

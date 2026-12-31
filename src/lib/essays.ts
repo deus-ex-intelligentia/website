@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { cache } from 'react';
 import { parse } from 'yaml';
+import { readSocialImage } from './social-image';
 import { getAuthorById, type AuthorProfile } from './authors';
 
 const frontMatterPattern = /^\uFEFF?---[ \t]*\r?\n([\s\S]*?)^---[ \t]*(?:\r?\n|$)/m;
@@ -18,9 +19,10 @@ type Essay = {
   isDraft: boolean;
   authors: (Pick<AuthorProfile, 'name' | 'picture'> & { id?: string })[];
   markdown: string;
+  ogImage?: string;
 };
 
-export type EssaySummary = Omit<Essay, 'authors' | 'markdown'> & { authorNames: string[] };
+export type EssaySummary = Omit<Essay, 'authors' | 'markdown' | 'ogImage'> & { authorNames: string[] };
 
 function readEssay(directory: string, filename: string): Essay {
   const slug = filename.slice(0, -3);
@@ -65,6 +67,7 @@ function readEssay(directory: string, filename: string): Essay {
     topic: requiredText('topic'),
     date,
     isDraft: directory === draftsDirectory,
+    ogImage: readSocialImage(metadata?.ogImage),
     authors: authors.map((author: string) => {
       const nameOrId = author.trim();
       return getAuthorById(nameOrId) ?? { name: nameOrId };

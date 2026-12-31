@@ -6,6 +6,7 @@ import remarkGfm from 'remark-gfm';
 import { AuthorAvatar } from '@/components/author-avatar';
 import { EssayDate } from '@/components/essay-list';
 import { getMeetings, getMeetingSummaries } from '@/lib/meetings';
+import { socialImages } from '@/lib/social-image';
 import { MarkdownParagraph } from '@/app/essay/_components/markdown-paragraph';
 import { remarkImageWidth } from '@/app/essay/_components/remark-image-width';
 import { MeetingList } from './meeting-list';
@@ -27,8 +28,12 @@ function requireMeeting(slug: string[]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   if (!slug?.length) return { title: 'Meetings' };
-  const { title, excerpt } = requireMeeting(slug);
-  return { title, description: excerpt };
+  const { title, excerpt, date, ogImage } = requireMeeting(slug);
+  return {
+    title,
+    description: excerpt,
+    openGraph: { type: 'article', title, description: excerpt, publishedTime: date, images: socialImages(ogImage) },
+  };
 }
 
 export default async function Meetings({ params }: Props) {

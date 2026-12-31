@@ -11,6 +11,7 @@ import { EssayDate } from '@/components/essay-list';
 import { RouteRedirect } from '@/components/route-redirect';
 import { authorProfiles, getAuthorById } from '@/lib/authors';
 import { getEssayBySlug, getEssaySummaries } from '@/lib/essays';
+import { socialImages } from '@/lib/social-image';
 import { Journal, journalMetadata } from '../_components/journal';
 import { MarkdownParagraph } from '../_components/markdown-paragraph';
 import { remarkImageWidth } from '../_components/remark-image-width';
@@ -53,6 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: essay.date,
       authors: essay.authors.map(({ name }) => name),
       section: essay.topic,
+      images: socialImages(essay.ogImage),
     },
   };
 }

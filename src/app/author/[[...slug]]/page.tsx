@@ -5,6 +5,7 @@ import { AuthorAvatar } from '@/components/author-avatar';
 import { EssayList } from '@/components/essay-list';
 import { RouteRedirect } from '@/components/route-redirect';
 import { authorProfiles, getAuthorById } from '@/lib/authors';
+import { socialImages } from '@/lib/social-image';
 import { getEssaysByAuthor } from '@/lib/essays';
 
 type Props = { params: Promise<{ slug?: string[] }> };
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   if (!slug?.length) return { title: 'Authors', robots: { index: false } };
   const { name, description } = requireAuthor(slug);
-  return { title: name, description, openGraph: { type: 'profile', title: name, description } };
+  return { title: name, description, openGraph: { type: 'profile', title: name, description, images: socialImages() } };
 }
 
 export default async function AuthorPage({ params }: Props) {
