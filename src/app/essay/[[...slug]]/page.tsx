@@ -15,6 +15,7 @@ import { socialImages } from '@/lib/social-image';
 import { Journal, journalMetadata } from '../_components/journal';
 import { MarkdownParagraph } from '../_components/markdown-paragraph';
 import { remarkImageWidth } from '../_components/remark-image-width';
+import { remarkTextColor } from '../_components/remark-text-color';
 
 type Props = { params: Promise<{ slug?: string[] }> };
 
@@ -103,7 +104,7 @@ export default async function EssayRoute({ params }: Props) {
         <div className="markdown">
           <Markdown
             components={{ p: MarkdownParagraph }}
-            remarkPlugins={[remarkGfm, remarkMath, remarkImageWidth]}
+            remarkPlugins={[remarkGfm, remarkMath, remarkImageWidth, remarkTextColor]}
             rehypePlugins={[rehypeKatex]}
             remarkRehypeOptions={{ footnoteLabelProperties: { className: ['visually-hidden'] } }}
             skipHtml

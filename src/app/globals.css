@@ -5,6 +5,9 @@
   --muted: #595952;
   --rule: #d8d6cc;
   --accent: #292f91;
+  --essay-red: #a32332;
+  --essay-blue: #234ca1;
+  --essay-green: #28603d;
   --accent-ink: #fff;
   --hero-ink: #000;
   --highlight: #dedff5;
@@ -23,6 +26,9 @@
   --muted: #b8bbc5;
   --rule: #414550;
   --accent: #b7bfff;
+  --essay-red: #ff9da6;
+  --essay-blue: #a9c6ff;
+  --essay-green: #98d9ac;
   --accent-ink: #181c33;
   --hero-ink: var(--ink);
   --highlight: #3c426a;
@@ -339,6 +345,9 @@ button { font: inherit; }
 .meeting-agenda { padding: .75rem 1rem; border-inline-start: 2px solid var(--accent); background: var(--paper-raised); }
 .meeting-agenda > .meeting-agenda-title { margin-block: 0 .35rem; color: var(--ink); font-weight: 700; }
 .markdown img { max-width: 100%; height: auto; }
+.essay-text-red { color: var(--essay-red); }
+.essay-text-blue { color: var(--essay-blue); }
+.essay-text-green { color: var(--essay-green); }
 .article-images {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, max(12rem, calc((100% - 2rem) / 3))), 1fr));

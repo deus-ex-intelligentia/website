@@ -92,6 +92,16 @@ Add `{width=400}` immediately after an image to set its display width in pixels.
 ![A view of the entrance](/articles/my-essay/entrance.jpg "1. The entrance"){width=400}
 ```
 
+### Color text in an essay
+
+Use `[text]{color=red}` with `red`, `blue`, or `green`. Place spans directly next to each other to color individual letters without adding spaces:
+
+```md
+[경]{color=red}[제]{color=blue}[학]{color=green}
+```
+
+Named colors adapt to light and dark mode. Use a three- or six-digit hex code, such as `[경]{color=#a32332}`, for a fixed color in both themes. Use backticks to show the syntax as inline code.
+
 ### Equations, languages, and footnotes
 
 Save the file as UTF-8. You can mix Korean, English, and Chinese in one essay. Use `$...$` for inline TeX and put `$$` on its own lines around a display equation. Write a footnote reference as `[^label]` and define it as `[^label]: ...`. The superscript number opens the note, and the return arrow jumps back to the reference.
